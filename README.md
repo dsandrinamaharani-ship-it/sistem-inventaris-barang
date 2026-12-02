@@ -166,7 +166,7 @@ Build image:
 
 ```bash
 
-docker build -t sistem-inventaris-barang .
+docker build -t sistem-inventaris .
 
 ```
 
@@ -178,7 +178,7 @@ Jalankan container:
 
 ```bash
 
-docker run -d -p 5000:5000 --name inventaris-container sistem-inventaris-barang
+docker run -d -p 5001:5000 --name inventaris-container sistem-inventaris
 
 ```
 
@@ -190,7 +190,7 @@ Buka aplikasi:
 
 ```text
 
-http://localhost:5000
+http://localhost:5001
 
 ```
 
@@ -234,7 +234,33 @@ Alur kerja aplikasi:
 
 Browser → Flask (Routes) → Models → Database SQLite
 
+## Dokumentasi REST API
 
+Aplikasi ini menyediakan REST API untuk mengelola data inventaris barang menggunakan format JSON.
+
+| Method | Endpoint | Fungsi |
+|--------|----------|--------|
+| GET | `/api/barang` | Menampilkan seluruh data barang |
+| POST | `/api/barang` | Menambahkan data barang baru |
+| PUT | `/api/barang/<id>` | Mengubah data barang berdasarkan ID |
+| DELETE | `/api/barang/<id>` | Menghapus data barang berdasarkan ID |
+| POST | `/api/transaksi` | Menambahkan transaksi barang masuk atau keluar |
+
+### Format Komunikasi
+
+REST API menggunakan format JSON untuk menerima dan mengirimkan data.
+
+### Error Handling
+
+Aplikasi menerapkan penanganan kesalahan menggunakan `try-except` agar kesalahan saat proses API dapat ditangani.
+
+Kode status HTTP yang digunakan:
+
+- `200 OK` : Permintaan berhasil.
+- `201 Created` : Data berhasil ditambahkan.
+- `400 Bad Request` : Data atau permintaan tidak valid.
+- `404 Not Found` : Data tidak ditemukan.
+- `500 Internal Server Error` : Terjadi kesalahan pada server.
 
 Untuk REST API, aplikasi menerima permintaan HTTP menggunakan metode GET, POST, PUT, dan DELETE. Data dikirim dan diterima menggunakan format JSON.
 
