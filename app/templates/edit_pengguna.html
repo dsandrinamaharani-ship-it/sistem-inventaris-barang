@@ -1,0 +1,82 @@
+
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Edit Pengguna</title>
+<style>
+* { box-sizing:border-box; font-family:Arial,sans-serif; }
+body {
+    margin:0;
+    background:#f4f6f9;
+    padding:30px;
+}
+.container {
+    max-width:550px;
+    margin:50px auto;
+    background:white;
+    padding:30px;
+    border-radius:18px;
+    box-shadow:0 4px 15px #ddd;
+}
+h2 { color:#1e293b; margin-bottom:10px; }
+p { color:#64748b; margin-bottom:25px; }
+label { font-weight:bold; color:#334155; }
+input {
+    width:100%;
+    padding:12px;
+    margin:8px 0 20px;
+    border:1px solid #cbd5e1;
+    border-radius:8px;
+}
+button, a {
+    padding:12px 18px;
+    border:0;
+    border-radius:8px;
+    text-decoration:none;
+    cursor:pointer;
+}
+button {
+    background:#2563eb;
+    color:white;
+}
+a {
+    background:#e2e8f0;
+    color:#334155;
+}
+.error {
+    background:#fee2e2;
+    color:#b91c1c;
+    padding:12px;
+    border-radius:8px;
+    margin-bottom:15px;
+}
+</style>
+</head>
+<body>
+
+<div class="container">
+    <h2>✏️ Edit Pengguna</h2>
+    <p>Perbarui informasi akun pengguna.</p>
+
+    {% if error %}
+    <div class="error">{{ error }}</div>
+    {% endif %}
+
+    <form method="POST">
+        <label>Username</label>
+        <input type="text" name="username"
+               value="{{ akun.username }}" required>
+
+        <label>Password Baru</label>
+        <input type="password" name="password"
+               placeholder="Kosongkan jika tidak ingin mengganti password">
+
+        <button type="submit">Simpan Perubahan</button>
+        <a href="{{ url_for('main.pengguna') }}">Kembali</a>
+    </form>
+</div>
+
+</body>
+</html>

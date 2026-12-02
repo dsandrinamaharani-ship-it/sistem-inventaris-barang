@@ -1,0 +1,102 @@
+
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <title>Transaksi Barang</title>
+
+    <style>
+        body {
+            font-family: Arial;
+            background: #f4f6f9;
+            padding: 30px;
+        }
+
+        .container {
+            background: white;
+            max-width: 550px;
+            margin: auto;
+            padding: 30px;
+            border-radius: 12px;
+        }
+
+        input, select, textarea {
+            width: 100%;
+            padding: 12px;
+            margin: 10px 0 20px;
+            box-sizing: border-box;
+        }
+
+        button {
+            background: #2563eb;
+            color: white;
+            padding: 12px 20px;
+            border: none;
+            cursor: pointer;
+            border-radius: 6px;
+        }
+
+        .error {
+            color: red;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <h2>
+        {% if jenis == 'masuk' %}
+            Barang Masuk
+        {% else %}
+            Barang Keluar
+        {% endif %}
+    </h2>
+
+    {% if error %}
+        <p class="error">{{ error }}</p>
+    {% endif %}
+
+    {% if barang %}
+
+    <form method="POST">
+
+        <label>Pilih Barang</label>
+
+        <select name="barang_id" required>
+            {% for item in barang %}
+            <option value="{{ item.id }}">
+                {{ item.kode_barang }} - {{ item.nama_barang }}
+                (Stok: {{ item.jumlah }})
+            </option>
+            {% endfor %}
+        </select>
+
+        <label>Jumlah</label>
+        <input type="number"
+               name="jumlah"
+               min="1"
+               required>
+
+        <label>Keterangan</label>
+        <textarea name="keterangan"
+                  placeholder="Masukkan keterangan transaksi"></textarea>
+
+        <button type="submit">Simpan Transaksi</button>
+
+    </form>
+
+    {% else %}
+
+        <p>Belum ada barang. Tambahkan barang terlebih dahulu.</p>
+
+    {% endif %}
+
+    <br><br>
+    <a href="/barang">Kembali ke Data Barang</a>
+
+</div>
+
+</body>
+</html>

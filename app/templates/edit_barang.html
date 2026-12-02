@@ -1,0 +1,88 @@
+
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <title>Edit Barang</title>
+
+    <style>
+        body {
+            font-family: Arial;
+            background: #f4f6f9;
+            padding: 30px;
+        }
+
+        .form-box {
+            background: white;
+            padding: 30px;
+            max-width: 500px;
+            margin: auto;
+            border-radius: 12px;
+        }
+
+        input, select {
+            width: 100%;
+            padding: 12px;
+            margin: 10px 0 18px;
+            box-sizing: border-box;
+        }
+
+        button {
+            background: #2563eb;
+            color: white;
+            border: none;
+            padding: 12px 20px;
+            cursor: pointer;
+        }
+    </style>
+</head>
+
+<body>
+<div class="form-box">
+    <h2>Edit Barang</h2>
+
+    <form method="POST">
+
+    {% if error %}
+        <div style="background:#fee2e2; color:#b91c1c;
+                    padding:12px; border-radius:7px;
+                    margin-bottom:15px;">
+            {{ error }}
+        </div>
+    {% endif %}
+
+    <label>Kode Barang</label>
+        <input type="text" name="kode_barang"
+               value="{{ item.kode_barang }}" required>
+
+        <label>Nama Barang</label>
+        <input type="text" name="nama_barang"
+               value="{{ item.nama_barang }}" required>
+
+        <label>Kategori</label>
+        <input type="text" name="kategori"
+               value="{{ item.kategori }}" required>
+
+        <label>Jumlah</label>
+        <input type="number" name="jumlah"
+               value="{{ item.jumlah }}" min="0" required>
+
+        <label>Kondisi</label>
+        <select name="kondisi" required>
+            <option value="Baik" {% if item.kondisi == 'Baik' %}selected{% endif %}>Baik</option>
+            <option value="Rusak Ringan" {% if item.kondisi == 'Rusak Ringan' %}selected{% endif %}>Rusak Ringan</option>
+            <option value="Rusak Berat" {% if item.kondisi == 'Rusak Berat' %}selected{% endif %}>Rusak Berat</option>
+        </select>
+
+        <label>Lokasi</label>
+        <input type="text" name="lokasi"
+               value="{{ item.lokasi }}" required>
+
+        <button type="submit">Simpan Perubahan</button>
+    </form>
+
+    <br>
+    <a href="/barang">Kembali</a>
+</div>
+</body>
+</html>

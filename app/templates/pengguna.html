@@ -1,0 +1,258 @@
+
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Manajemen Pengguna</title>
+
+<style>
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    font-family: Arial, sans-serif;
+}
+
+body {
+    background: #f4f6f9;
+    display: flex;
+    min-height: 100vh;
+}
+
+.sidebar {
+    width: 250px;
+    min-width: 250px;
+    background: linear-gradient(180deg,#0f172a,#1e40af,#2563eb);
+    padding: 25px 20px;
+    color: white;
+}
+
+.sidebar h2 { margin-bottom: 35px; }
+
+.sidebar p {
+    padding: 15px 10px;
+    background: linear-gradient(135deg,#1e40af,#2563eb);
+    border-radius: 12px;
+    margin-bottom: 10px;
+    transition: .3s;
+}
+
+.sidebar p:hover {
+    background: linear-gradient(135deg,#38bdf8,#2563eb);
+    transform: translateX(5px);
+}
+
+.sidebar a {
+    color: white;
+    text-decoration: none;
+}
+
+.content {
+    flex: 1;
+    padding: 30px;
+    min-width: 0;
+}
+
+.header {
+    background: linear-gradient(135deg,#0f172a,#1d4ed8,#38bdf8);
+    color: white;
+    padding: 25px;
+    border-radius: 18px;
+    margin-bottom: 25px;
+}
+
+.header h2 { margin-bottom: 7px; }
+
+.panel {
+    background: white;
+    padding: 25px;
+    border-radius: 18px;
+    margin-bottom: 25px;
+    box-shadow: 0 4px 15px rgba(15,23,42,.06);
+}
+
+.panel h3 {
+    color: #1e293b;
+    margin-bottom: 20px;
+}
+
+.form-group { margin-bottom: 15px; }
+
+input {
+    width: 100%;
+    padding: 12px;
+    border: 1px solid #cbd5e1;
+    border-radius: 9px;
+    margin-top: 7px;
+}
+
+button, .btn {
+    border: none;
+    padding: 10px 15px;
+    border-radius: 8px;
+    cursor: pointer;
+    text-decoration: none;
+    color: white;
+    display: inline-block;
+    font-size: 13px;
+}
+
+.btn-add { background: #2563eb; }
+.btn-edit { background: #0d9488; }
+.btn-delete { background: #dc2626; }
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    min-width: 500px;
+}
+
+th {
+    background: #1e40af;
+    color: white;
+    padding: 14px;
+    text-align: left;
+}
+
+td {
+    padding: 14px;
+    border-bottom: 1px solid #e2e8f0;
+}
+
+tr:hover { background: #f8fafc; }
+
+.table-container { overflow-x: auto; }
+
+.message {
+    padding: 12px;
+    border-radius: 8px;
+    margin-bottom: 15px;
+    background: #fee2e2;
+    color: #b91c1c;
+}
+
+@media(max-width:768px) {
+    .sidebar {
+        width: 160px;
+        min-width: 160px;
+        padding: 15px 10px;
+    }
+    .content { padding: 15px; }
+}
+</style>
+</head>
+
+<body>
+
+<div class="sidebar">
+    <h2>📦 Inventaris</h2>
+
+    <p><a href="/">🗃️ Dashboard</a></p>
+    <p><a href="/barang">📦 Data Barang</a></p>
+    <p><a href="/transaksi/masuk">📥 Barang Masuk</a></p>
+    <p><a href="/transaksi/keluar">📤 Barang Keluar</a></p>
+    <p><a href="/riwayat">📋 Riwayat Transaksi</a></p>
+    <p><a href="/pengguna">👥 Pengguna</a></p>
+    <p><a href="/laporan">📊 Laporan</a></p>
+    <p><a href="/logout">↪️ Logout</a></p>
+</div>
+
+<div class="content">
+
+    <div class="header">
+        <h2>👥 Manajemen Pengguna</h2>
+        <p>Pengelolaan akun pengguna sistem inventaris</p>
+    </div>
+
+    <div class="panel">
+        <h3>➕ Tambah Pengguna</h3>
+
+        {% if error %}
+        <div class="message">{{ error }}</div>
+        {% endif %}
+
+        <form method="POST">
+            <div class="form-group">
+                <label>Username</label>
+                <input type="text" name="username"
+                       placeholder="Masukkan username" required>
+            </div>
+
+            <div class="form-group">
+                <label>Password</label>
+                <input type="password" name="password"
+                       placeholder="Minimal 6 karakter" required>
+            </div>
+
+            <button type="submit" class="btn-add">
+                + Tambah Pengguna
+            </button>
+        </form>
+    </div>
+
+    <div class="panel">
+        <h3>📋 Daftar Pengguna</h3>
+
+        {% with messages = get_flashed_messages(with_categories=true) %}
+            {% for category, message in messages %}
+            <div class="message">{{ message }}</div>
+            {% endfor %}
+        {% endwith %}
+
+        <div class="table-container">
+        <table>
+            <thead>
+                <tr>
+                    <th>No</th>
+                    <th>Username</th>
+                    <th>Status</th>
+                    <th>Aksi</th>
+                </tr>
+            </thead>
+
+            <tbody>
+                {% for akun in daftar_pengguna %}
+                <tr>
+                    <td>{{ loop.index }}</td>
+                    <td>{{ akun.username }}</td>
+                    <td>
+                        {% if akun.id == session.admin_id %}
+                            Administrator Aktif
+                        {% else %}
+                            Pengguna
+                        {% endif %}
+                    </td>
+                    <td>
+                        <a class="btn btn-edit"
+                           href="{{ url_for('main.edit_pengguna', id=akun.id) }}">
+                            Edit
+                        </a>
+
+                        {% if akun.id != session.admin_id %}
+                        <form method="POST"
+                              action="{{ url_for('main.hapus_pengguna', id=akun.id) }}"
+                              style="display:inline;"
+                              onsubmit="return confirm('Yakin ingin menghapus pengguna ini?')">
+                            <button class="btn-delete" type="submit">
+                                Hapus
+                            </button>
+                        </form>
+                        {% endif %}
+                    </td>
+                </tr>
+                {% else %}
+                <tr>
+                    <td colspan="4" style="text-align:center;">
+                        Belum ada pengguna.
+                    </td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+        </div>
+    </div>
+
+</div>
+</body>
+</html>
