@@ -212,5 +212,33 @@ https://github.com/dsandrinamaharani-ship-it/sistem-inventaris-barang
 
 
 
+&#x20;Arsitektur Aplikasi
+
+
+
+Aplikasi Sistem Inventaris Barang menggunakan arsitektur Client-Server.
+
+
+
+1\. Client: Pengguna mengakses aplikasi melalui browser.
+
+2\. Server: Flask menerima dan memproses permintaan dari pengguna.
+
+3\. Database: SQLite digunakan untuk menyimpan data barang, pengguna, dan transaksi.
+
+
+
+Alur kerja aplikasi:
+
+
+
+Browser → Flask (Routes) → Models → Database SQLite
+
+
+
+Untuk REST API, aplikasi menerima permintaan HTTP menggunakan metode GET, POST, PUT, dan DELETE. Data dikirim dan diterima menggunakan format JSON.
+
+
+
 
 
